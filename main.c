@@ -61,7 +61,6 @@ int	make_array(int argc, char **argv, char **result)
 		if (!temp)
 		{
 			result[k] = NULL;
-			free_result(result);
 			return (0);
 		}
 		j = 0;
@@ -74,23 +73,73 @@ int	make_array(int argc, char **argv, char **result)
 	return (1);
 }
 
+#include <stdio.h>
+
+static void	print_stack(t_stack *stack, const char *label)
+{
+	t_node	*curr;
+	int		size;
+	int		i;
+
+	if (!stack || !stack->first)
+	{
+		printf("%s: [empty]\n", label);
+		return ;
+	}
+	size = stack_size(stack);
+	curr = stack->first;
+	i = 0;
+	printf("%s: ", label);
+	while (i < size)
+	{
+		printf("%d", curr->data);
+		if (i + 1 < size)
+			printf(" ");
+		curr = curr->next;
+		i++;
+	}
+	printf("\n");
+}
+
 int	main(int argc, char **argv)
 {
+	t_stack	stack_a;
+	t_stack	stack_b;
 	int		*array_int;
 	char	**result;
 
 	if (argc <= 1)
 		return (0);
+	init_stack(&stack_a);
+	init_stack(&stack_b);
 	array_int = malloc(sizeof(int) * (count_tokens(argc, argv)));
 	result = malloc(sizeof(char *) * (count_tokens(argc, argv) + 1));
 	if (!result || !array_int)
-		return (1);
+	{
+		printf("Error\n");
+		return (free(result), free(array_int), 1);
+	}
 	if (!make_array(argc, argv, result))
-		return (free_result(result), 1);
+	{
+		printf("Error\n");
+		return (free_result(result), free(array_int), 1);
+	}
 	if (!check(result))
-		return (free_result(result), 1);
-	if (!check_overflow(result) || !check_duplicate(result, array_int,
-			count_tokens(argc, argv)))
-		return (free_result(result), 1);
-	return (0);
+	{
+		printf("Error\n");
+		return (free_result(result), free(array_int), 1);
+	}
+	if (!check_overflow(result) ||
+			!check_duplicate(result, array_int, count_tokens(argc, argv)))
+	{
+		printf("Error\n");
+		return (free_result(result), free(array_int), 1);
+	}
+	fill_in_stack(&stack_a, array_int, count_tokens(argc, argv));
+	fill_ranks(&stack_a);
+	print_stack(&stack_a, "Before");
+	fflush(stdout);
+	complex_sorta(&stack_a, &stack_b);
+	print_stack(&stack_a, "After");
+	return (free_result(result), free(array_int), 0);
 }

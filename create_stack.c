@@ -25,6 +25,7 @@ t_node	*create_node(int data)
 	new = malloc(sizeof(t_node));
 	if (!new)
 		return (NULL);
+	new->rank = 0;
 	new->data = data;
 	new->next = NULL;
 	new->prev = NULL;
@@ -33,6 +34,8 @@ t_node	*create_node(int data)
 
 void	add_node(t_stack *stack, t_node *node)
 {
+	if (!stack || !node)
+    		return ;
 	if (stack->first == NULL)
 	{
 		stack->first = node;
@@ -52,6 +55,8 @@ void	add_node(t_stack *stack, t_node *node)
 
 void	free_stack(t_stack *stack)
 {
+	if (!stack || !stack->first)
+    		return ;
 	t_node	*current;
 	t_node	*temp;
 
@@ -69,4 +74,21 @@ void	free_stack(t_stack *stack)
 	temp = NULL;
 	stack->first = NULL;
 	stack->last = NULL;
+}
+
+int	stack_size(t_stack *stack)
+{
+	t_node	*current;
+	int		count;
+
+	if (!stack || !stack->first)
+		return (0);
+	current = stack->first;
+	count = 1;
+	while (current->next != stack->first)
+	{
+		count++;
+		current = current->next;
+	}
+	return (count);
 }
