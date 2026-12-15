@@ -6,7 +6,7 @@
 /*   By: mobaidat <mobaidat@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 16:54:59 by mobaidat          #+#    #+#             */
-/*   Updated: 2026/11/22 18:59:31 by mobaidat         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:47:48 by mobaidat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,28 +14,30 @@
 
 void	sort_three(t_stack *stack)
 {
-	t_node	*first;
-	t_node	*second;
+	t_node	*ptr;
+	t_node	*greatest;
 
-	first = stack->first;
-	second = stack->first->next;
-	if (first->data > second->data && first->data < stack->last->data)
-		sa(stack);
-	else if (first->data < second->data && second->data > stack->last->data
-		&& first->data < stack->last->data)
+	greatest = stack->first;
+	ptr = greatest->next;
+	while (ptr != stack->first)
 	{
-		rra(stack);
-		sa(stack);
+		if (greatest->data < ptr->data)
+			greatest = ptr;
+		ptr = ptr->next;
 	}
-	else if (first->data < second->data && stack->last->data < second->data
-		&& first->data > stack->last->data)
-		rra(stack);
-	else if (first->data > second->data && stack->last->data > second->data
-		&& first->data > stack->last->data)
+	if (greatest == stack->first)
 		ra(stack);
-	else if (first->data > second->data && second->data > stack->last->data)
-	{
-		sa(stack);
+	else if (greatest == stack->first->next)
 		rra(stack);
-	}
+	if (stack->first->data > stack->first->next->data)
+		sa(stack);
+}
+
+void	sort_five(t_stack *Astack, t_stack *Bstack)
+{
+	push_min(Astack, Bstack);
+	push_min(Astack, Bstack);
+	sort_three(Astack);
+	pa(Bstack, Astack);
+	pa(Bstack, Astack);
 }

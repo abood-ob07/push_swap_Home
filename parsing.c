@@ -97,7 +97,7 @@ void	conversion(char **result, int *array_int)
 	return ;
 }
 
-int	check_duplicate(char **result, int *array_int, int count)
+int	check_duplicate(char **result, int *array_int, int count, t_stack *stack_a)
 {
 	int	i;
 	int	j;
@@ -115,5 +115,7 @@ int	check_duplicate(char **result, int *array_int, int count)
 		}
 		i++;
 	}
+	fill_in_stack(stack_a, array_int, count);
+	fill_ranks(stack_a);
 	return (1);
 }

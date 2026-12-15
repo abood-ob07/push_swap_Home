@@ -25,6 +25,14 @@ typedef struct s_node
 	struct s_node	*prev;
 }					t_node;
 
+typedef enum e_strategy
+{
+        SIMPLE,
+        MEDIUM,
+        COMPLEX,
+        ADAPTIVE,
+}       t_strategy;
+
 typedef struct s_stack
 {
 	t_node			*first;
